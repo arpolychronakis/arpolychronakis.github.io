@@ -4,244 +4,335 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aristeidis Polychronakis</title>
+  <!-- Every link opens in a new tab -->
+  <base target="_blank">
   <meta name="description" content="Aristeidis Polychronakis, PhD student in Astronomy & Astrophysics at Penn State.">
 
   <style>
     :root {
-      --ink: #1c2230;
-      --muted: #5d6677;
-      --accent: #2a64b0;
-      --dark: #0e1424;
-      --line: #e4e7ee;
-      --soft: #f4f6fa;
+      --bg: #0f141c;      /* page background */
+      --soft: #161d28;    /* contact section background */
+      --ink: #eef1f6;     /* main text */
+      --muted: #a9b3c2;   /* secondary text */
+      --accent: #7fb2ff;  /* links */
+      --line: #2a3342;    /* divider lines */
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
       color: var(--ink);
-      background: #fff;
+      background: var(--bg);
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     img { max-width: 100%; display: block; }
 
-    /* ---------- Top bar ---------- */
-    .topbar {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line);
+    /* ---------- Faint background image behind the whole page ---------- */
+    /* Same banner.jpg, very faded. Raise opacity (e.g. .25) to make it stronger. */
+    .bg-image {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 140vh;               /* taller than the screen so it can drift while scrolling */
+      background: url("banner.jpg") center top / cover no-repeat;
+      opacity: .16;
+      z-index: -1;
+      pointer-events: none;
+      will-change: transform;
     }
-    .topbar .wrap {
-      display: flex; justify-content: space-between; align-items: center;
-      height: 60px;
-    }
-    .topbar .name { font-weight: 700; color: var(--ink); font-size: 1.05rem; }
-    .topbar nav a {
-      margin-left: 22px; color: var(--muted); font-size: .95rem;
-    }
-    .topbar nav a:hover { color: var(--accent); text-decoration: none; }
 
-    /* ---------- Intro (hero) ---------- */
-    /* Put a space/nebula picture named banner.jpg next to this file.
-       Without it, a dark gradient is shown instead. */
+    /* ---------- 1. Name and position, centered ---------- */
     .hero {
+      text-align: center;
+      padding: 140px 0 120px;
+      border-bottom: 1px solid var(--line);
+      /* Background picture: save it as banner.jpg next to index.html.
+         The dark layer keeps your name readable: raise .55 to darken, lower it to lighten.
+         Change "center" to "top", "bottom" or e.g. "center 30%" to choose which part shows. */
       background:
-        linear-gradient(rgba(10,15,30,.55), rgba(10,15,30,.75)),
-        url("banner.jpg") center/cover,
-        linear-gradient(135deg, #0e1424, #243a66);
-      color: #fff;
-      padding: 80px 0;
+        linear-gradient(rgba(10,14,22,.55), rgba(10,14,22,.55)),
+        url("banner.jpg") center / cover no-repeat;
     }
-    .hero .wrap {
-      display: grid; grid-template-columns: 1fr 220px;
-      gap: 48px; align-items: center;
+    .avatar {
+      width: 130px; height: 130px; object-fit: cover;
+      margin: 0 auto 24px; border-radius: 6px;
+      border: 2px solid rgba(255,255,255,.8);
+      box-shadow: 0 4px 16px rgba(0,0,0,.5);
     }
-    .hero h1 { margin: 0 0 6px; font-size: 2.6rem; line-height: 1.15; }
-    .hero .role { margin: 0 0 18px; font-size: 1.1rem; color: #cfd7e6; }
-    .hero .summary { margin: 0 0 22px; color: #e6ebf3; max-width: 560px; }
-    .hero .headshot {
-      width: 220px; height: 220px; border-radius: 50%;
-      object-fit: cover; border: 4px solid rgba(255,255,255,.85);
+    .hero h1, .hero .role { text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      line-height: 1.15;
     }
-    .btn {
-      display: inline-block; padding: 9px 20px; margin: 0 10px 10px 0;
-      border: 1px solid rgba(255,255,255,.7); border-radius: 4px;
-      color: #fff; font-size: .95rem;
+    .hero .name-greek {
+      margin: -4px 0 14px;      /* sits close under the English name */
+      font-size: 1.4rem;        /* smaller than the name (3rem) */
+      font-weight: 400;
+      color: #dde3ec;
+      letter-spacing: .03em;
+      text-shadow: 0 2px 8px rgba(0,0,0,.6);
     }
-    .btn:hover { background: #fff; color: var(--dark); text-decoration: none; }
-
-    /* ---------- Profiles + contact strip ---------- */
-    .info { background: var(--soft); padding: 44px 0; }
-    .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .info h2 { margin-top: 0; }
-    .info p { margin: 0 0 6px; }
-    .profiles a { display: block; margin-bottom: 6px; font-weight: 600; }
+    .hero .role {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #dde3ec;
+    }
 
     /* ---------- Section headings ---------- */
+    section { padding: 64px 0; }
     h2 {
-      font-size: 1.55rem; margin: 0 0 8px;
-    }
-    h2::after {
-      content: ""; display: block; width: 44px; height: 3px;
-      background: var(--accent); margin-top: 10px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0 0 40px;
     }
 
-    /* ---------- Research projects ---------- */
-    .research { padding: 64px 0 24px; }
-    .research > .wrap > h2 { margin-bottom: 36px; }
+    /* ---------- 2. Contact ---------- */
+    .contact { background: rgba(22, 29, 40, .7); }  /* see-through so the faint image shows */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .contact-grid h3 {
+      margin: 0 0 10px;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-grid p { margin: 0 0 4px; }
+    .contact-grid .links a { display: block; margin-bottom: 4px; font-weight: 600; }
+
+    /* ---------- 3. Research projects: text left, plot right ---------- */
     .project {
-      display: flex; gap: 40px; align-items: center;
-      padding: 32px 0; border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 44px;
+      align-items: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
     }
-    .project:nth-of-type(even) { flex-direction: row-reverse; }
-    .project .text { flex: 1; }
-    .project h3 { margin: 0 0 10px; font-size: 1.25rem; }
-    .project p { margin: 0 0 12px; }
-    .project figure { flex: 0 0 340px; margin: 0; }
-    .project figure img { border-radius: 4px; border: 1px solid var(--line); }
-    .project figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
-    .refs { font-size: .92rem; color: var(--muted); padding-left: 1.2em; margin: 0; }
-    .refs li { margin-bottom: 4px; }
+    .project:first-of-type { border-top: none; padding-top: 0; }
+    .project h3 { margin: 0 0 12px; font-size: 1.35rem; }
+    .project-group { padding: 40px 0 0; border-top: 1px solid var(--line); }
+    h2 + .project-group { border-top: none; padding-top: 0; }
+    .project-group > h3 { margin: 0 0 8px; font-size: 1.35rem; }
+    .project-group .project { border-top: none; padding: 24px 0; }
+    .project h4 { margin: 0 0 10px; font-size: 1.08rem; color: var(--accent); }
+    .project p { margin: 0 0 12px; text-align: justify; hyphens: auto; }
+    .project p.refs { text-align: left; }
+    .project figure { margin: 0; }
+    .project figure img { width: 100%; border: 1px solid var(--line); border-radius: 3px; }
+    .project figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: justify; hyphens: auto; }
+    /* Plot on the left, text on the right: add class "flip" to a project-group */
+    .project-group.flip .project { grid-template-columns: 420px 1fr; }
+    .project-group.flip .project figure { order: -1; }
+    .project-group.flip .project.noplot { grid-template-columns: 1fr; }
+    /* "Currently Working On" sub-heading inside Research Projects */
+    .subsection {
+      text-align: center; font-size: 1.4rem; font-weight: 600;
+      margin: 56px 0 8px; padding-top: 40px; border-top: 1px solid var(--line);
+    }
+    .subsection + .project { border-top: none; }
+    /* If a plot is missing, the text takes the full width */
+    .project.noplot { grid-template-columns: 1fr; }
+    .refs { font-size: .93rem; color: var(--muted); margin: 0; }
 
-    /* ---------- Footer ---------- */
     footer {
-      background: var(--dark); color: #aab3c5; padding: 28px 0; font-size: .9rem;
-      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 28px 0 40px;
     }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    footer a { color: #cfd7e6; margin-left: 16px; }
+
+    /* Blurred "coming soon" figures */
+    .preview .frame { position: relative; overflow: hidden; border-radius: 3px; }
+    .preview img { filter: blur(6px); transform: scale(1.05); }  /* scale hides blurred edges */
+    .preview .frame::after {
+      content: "Coming soon";
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 600; letter-spacing: .05em; color: #fff;
+      background: rgba(10, 14, 22, .45);
+      opacity: 0; transition: opacity .3s;
+    }
+    .preview .frame:hover::after { opacity: 1; }
 
     /* ---------- Phones ---------- */
     @media (max-width: 760px) {
-      .topbar nav { display: none; }
-      .hero { padding: 48px 0; }
-      .hero .wrap { grid-template-columns: 1fr; text-align: center; }
-      .hero .headshot { margin: 0 auto; grid-row: 1; width: 170px; height: 170px; }
-      .hero .summary { margin-left: auto; margin-right: auto; }
-      .info .wrap { grid-template-columns: 1fr; }
-      .project, .project:nth-of-type(even) { flex-direction: column; align-items: stretch; }
-      .project figure { flex: none; }
+      .hero { padding: 70px 0 60px; }
+      .hero h1 { font-size: 2.2rem; }
+      .contact-grid { grid-template-columns: 1fr; text-align: center; }
+      .project, .project-group.flip .project { grid-template-columns: 1fr; }
+      .project-group.flip .project figure { order: 0; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ===== TOP BAR (links jump down the same page) ===== -->
-  <div class="topbar">
-    <div class="wrap">
-      <a class="name" href="#top">Aristeidis Polychronakis</a>
-      <nav>
-        <a href="#research">Research</a>
-        <a href="#contact">Contact</a>
-        <!-- EDIT: replace # with your ADS library link -->
-        <a href="#">Publications</a>
-      </nav>
-    </div>
-  </div>
+  <div class="bg-image" aria-hidden="true"></div>
 
-  <!-- ===== INTRO ===== -->
-  <header class="hero" id="top">
+  <!-- ===== 1. NAME AND POSITION ===== -->
+  <header class="hero">
     <div class="wrap">
-      <div>
-        <h1>Aristeidis Polychronakis</h1>
-        <p class="role">PhD Student, Department of Astronomy &amp; Astrophysics<br>The Pennsylvania State University</p>
-        <p class="summary">
-          I study magnetic fields and turbulence in the interstellar medium, the polarization
-          of relativistic jets, and multimessenger astrophysics, combining numerical MHD
-          simulations with multiwavelength observations.
-        </p>
-        <!-- EDIT: replace # with your links -->
-        <a class="btn" href="#">Publications (ADS)</a>
-        <a class="btn" href="cv.pdf">CV</a>
-      </div>
-      <!-- Upload your photo as photo.jpg -->
-      <img class="headshot" src="photo.jpg" alt="Aristeidis Polychronakis" onerror="this.style.display='none'">
+      <!-- Your photo: save it as photo.jpg next to index.html (hidden if missing) -->
+      <!-- <img class="avatar" src="photo.jpg" alt="Aristeidis Polychronakis" onerror="this.style.display='none'"> -->
+      <h1>Aristeidis Polychronakis</h1>
+      <p class="name-greek">{Αριστείδης Πολυχρονάκης}</p>
+      <p class="role">PhD Student, Department of Astronomy &amp; Astrophysics<br>The Pennsylvania State University</p>
     </div>
   </header>
 
-  <!-- ===== PROFILES + CONTACT ===== -->
-  <section class="info" id="contact">
+  <!-- ===== 2. CONTACT ===== -->
+  <section class="contact">
     <div class="wrap">
-      <div>
-        <h2>Profiles</h2>
-        <div class="profiles">
-          <!-- EDIT: replace # with your profile links; delete any you don't have -->
-          <a href="#">Google Scholar</a>
-          <a href="#">ORCID</a>
-          <a href="#">NASA ADS</a>
-          <a href="#">GitHub</a>
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Address</h3>
+          <!-- EDIT: check the address and add your office number -->
+          <p>Department of Astronomy &amp; Astrophysics</p>
+          <p>The Pennsylvania State University</p>
+          <p>537 Davey Laboratory</p>
+          <p>University Park, PA 16802, USA</p>
+          <p style="margin-top:10px"><a href="mailto:axp6351@psu.edu">axp6351@psu.edu</a></p>
         </div>
-      </div>
-      <div>
-        <h2>Contact Me</h2>
-        <!-- EDIT: check the address and add your email -->
-        <p>Department of Astronomy &amp; Astrophysics</p>
-        <p>The Pennsylvania State University</p>
-        <p>Davey Laboratory, University Park, PA 16802, USA</p>
-        <p style="margin-top:10px"><a href="mailto:YOUR_EMAIL@psu.edu">YOUR_EMAIL@psu.edu</a></p>
+        <div class="links">
+          <h3>Profiles</h3>
+          <!-- EDIT: replace # with your links; delete any you don't want -->
+          <a href="https://scixplorer.org/search?p=1&q=author%3A%22Polychronakis%2C+Aristeidis%22&sort=score+desc&sort=date+desc&d=general">Publications (NASA ADS)</a>
+          <a href="https://scholar.google.com/citations?user=sCETdO8AAAAJ&hl=en&oi=ao">Google Scholar</a>
+          <a href="https://orcid.org/0009-0005-7962-6296">ORCID</a>
+          <!-- <a href="cv.pdf">CV</a> -->
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== RESEARCH PROJECTS ===== -->
-  <section class="research" id="research">
+  <!-- ===== 3. RESEARCH PROJECTS ===== -->
+  <section>
     <div class="wrap">
       <h2>Research Projects</h2>
 
-      <!-- Each project: heading, text, references, and an optional figure.
-           Upload a figure with the file name given in src; if it's missing, the text fills the width. -->
+      <!-- Each project: paragraph on the left, one plot on the right.
+           Upload the plot with the file name written in src="...".
+           If the plot file is missing, the paragraph fills the whole width. -->
 
-      <div class="project">
-        <div class="text">
-          <h3>Magnetic field strengths in star-forming regions</h3>
-          <p>
-            Measuring magnetic fields in molecular clouds is difficult, and the standard
-            Davis–Chandrasekhar–Fermi (DCF) method can be strongly biased. We developed a
-            three-step approach that combines the DCF and Skalidis–Tassis methods to give
-            reliable field-strength estimates.
-          </p>
-          <ol class="refs">
-            <li><a href="https://arxiv.org/abs/2507.06297">Polychronakis et al. 2025, A&amp;A</a></li>
-          </ol>
+      <div class="project-group">
+        <h3>Magnetic field strengths in star-forming regions</h3>
+
+        <div class="project">
+          <div>
+            <h4>DCF vs. ST in collapsing clouds</h4>
+            <p>
+              Dust polarization reveals the orientation of the magnetic field but not its strength.
+              The DCF (<a href="https://scixplorer.org/abs/1951PhRv...81..890D/abstract">Davis 1951, <a href="https://scixplorer.org/abs/1953ApJ...118..113C/abstract">Chandrasekhar & Fermi 1953</a>)
+              and ST (<a href="https://scixplorer.org/abs/2021A%26A...647A.186S/abstract">Skalidis & Tassis 2021</a>) methods infer it from polarization and spectroscopic data, but both
+              omit self-gravity, which in star-forming regions broadens the velocity dispersion and
+              bends the field into an hourglass shape. Using synthetic observations of a collapsing
+              MHD cloud (<a href="https://scixplorer.org/abs/2025A%26A...700A.256P/abstract">Polychronakis et al. 2025a</a>), we found that ST outperforms DCF, staying within 1&sigma; of the true field
+              at all inclinations.
+            </p>
+          </div>
+          <figure>
+            <img src="fig-bfield-comparison.png" alt="Simulated plane-of-sky magnetic field distributions for six inclination angles with ST and DCF estimates" onerror="this.closest('.project').classList.add('noplot'); this.parentElement.remove()">
+            <figcaption>Plane-of-sky field strength in the simulation for different inclinations, compared with the ST (cyan) and DCF (magenta) estimates.</figcaption>
+          </figure>
         </div>
-        <figure><img src="fig-bfield.png" alt="" onerror="this.parentElement.style.display='none'"></figure>
+
+        <div class="project">
+          <div>
+            <h4>A three-step recipe for observers</h4>
+            <p>
+              How the density, velocity dispersion and polarization angle dispersion are measured
+              matters as much as the method itself. For self-gravitating clouds we propose (<a href="https://scixplorer.org/abs/2025A%26A...700A.256P/abstract">Polychronakis et al. 2025a</a>): &rho;
+              from inverse radiative-transfer analysis, &delta;v from second-moment maps, and
+              &delta;&theta; from Gaussian fits to the polarization angle distribution, which removes
+              the contribution of the hourglass morphology.
+            </p>
+          </div>
+          <figure>
+            <img src="fig-bfield-recipe.png" alt="Polarization angle dispersion versus inclination angle for three estimation approaches" onerror="this.closest('.project').classList.add('noplot'); this.parentElement.remove()">
+            <figcaption>Polarization angle dispersion versus inclination. Gaussian fits remove the hourglass contribution. In the shaded region (&delta;&theta; &gt; 40&deg;) both DCF and ST become unreliable.</figcaption>
+          </figure>
+        </div>
       </div>
 
+      <div class="project-group flip">
+        <h3>Polarization variability in blazar jets</h3>
+
+        <div class="project">
+          <div>
+            <h4>Intra-night optical polarization monitoring</h4>
+            <p>
+              Variability on very short timescales can discriminate between models of particle
+              acceleration in blazars. In the first pilot survey of intra-night optical polarization
+              monitoring, led with RoboPol at Skinakas Observatory, we found that minute-scale
+              variability is common in blazar jets, pointing to a turbulent magnetic field with a
+              preferred orientation (<a href="https://scixplorer.org/abs/2025A%26A...704A.311P/abstract">Polychronakis et al. 2025b</a>).
+            </p>
+          </div>
+          <figure>
+            <img src="fig-blazar-intranight.png" alt="Polarization degree and angle over one night" onerror="this.closest('.project').classList.add('noplot'); this.parentElement.remove()">
+            <figcaption>Polarization degree (top) and angle (bottom) over a single night for BL Lac.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project">
+          <div>
+            <h4>The fastest polarization angle rotation in a blazar</h4>
+            <p>
+              During this survey, we detected a rotation of the polarization angle in PKS 1510-089
+              lasting only about 80 minutes, the fastest ever observed by almost an order of
+              magnitude (<a href="https://scixplorer.org/abs/2026arXiv260931836P/abstract">Polychronakis et al. 2026</a>).
+              VLBI analysis, together with a comparison to an earlier rotation (<a href="https://scixplorer.org/abs/2020ApJ...902...61L/abstract">Liodakis et al. 2020</a>),
+              it points to relativistic effects and interacting shocks as the origin of these
+              extreme variations.
+            </p>
+          </div>
+          <figure>
+            <img src="fig-blazar-rotation.png" alt="R-band magnitude, polarization degree and polarization angle of PKS 1510-089 versus time, with the rotation period shaded" onerror="this.closest('.project').classList.add('noplot'); this.parentElement.remove()">
+            <figcaption>R-band magnitude, polarization degree and angle of PKS 1510-089 (top to bottom). The rose shaded region marks the rotation timeframe.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Currently working on (part of Research Projects) ===== -->
+      <h3 class="subsection">Currently Working On</h3>
+
       <div class="project">
-        <div class="text">
+        <div>
           <h3>Inverse cascade in magnetized turbulence</h3>
           <p>
-            Using high-resolution MHD simulations with the Pencil Code on TACC's Stampede3,
-            I study how energy flows from small to large scales in molecular-cloud turbulence,
-            and how ambipolar diffusion shapes this process.
+            Turbulence in molecular clouds should dissipate within a crossing time, much faster
+            than the clouds live, so something must keep feeding it. We test whether low-energy
+            cosmic rays driving turbulence at small scales can sustain it through an inverse
+            cascade that carries energy up to cloud scales. Our Pencil Code simulations on
+            Stampede3 show exactly this energy migration. We are now extending them to non-ideal
+            MHD, higher resolutions and a range of sonic and Alfvénic Mach numbers, with
+            cross-checks using FLASH.
           </p>
         </div>
-        <figure><img src="fig-turbulence.png" alt="" onerror="this.parentElement.style.display='none'"></figure>
+        <figure class="preview">
+          <div class="frame" tabindex="0">
+            <img src="fig-turbulence.png" alt="Unpublished result, coming soon">
+          </div>
+          <figcaption>Kinetic (blue) and magnetic (red) energy spectra over time.</figcaption>
+        </figure>
       </div>
 
-      <div class="project">
-        <div class="text">
-          <h3>Rapid polarization variability in blazar jets</h3>
-          <p>
-            We discovered a minute-scale rotation of the optical polarization angle in the
-            blazar PKS 1510-089, probing the magnetic field structure in the innermost regions
-            of a supermassive black hole jet.
-          </p>
-          <ol class="refs">
-            <!-- EDIT: add the ADS/arXiv link -->
-            <li><a href="#">Polychronakis et al. 2026, ApJL</a></li>
-          </ol>
-        </div>
-        <figure><img src="fig-blazar.png" alt="" onerror="this.parentElement.style.display='none'"></figure>
-      </div>
-
-      <div class="project">
-        <div class="text">
+      <!-- <div class="project">
+        <div>
           <h3>AGN and high-energy neutrinos</h3>
           <p>
             With Dr. James DeLaunay, I study the hard X-ray emission of active galactic nuclei
@@ -249,21 +340,45 @@
             neutrino sources.
           </p>
         </div>
-        <figure><img src="fig-agn.png" alt="" onerror="this.parentElement.style.display='none'"></figure>
-      </div>
+        <figure><img src="fig-agn.png" alt="" onerror="this.closest('.project').classList.add('noplot'); this.parentElement.remove()"></figure>
+      </div> -->
 
     </div>
   </section>
 
   <footer>
-    <div class="wrap">
-      <span>© 2026 Aristeidis Polychronakis</span>
-      <span>
-        <!-- EDIT: social / profile links -->
-        <a href="#">ORCID</a><a href="#">GitHub</a><a href="#">LinkedIn</a>
-      </span>
-    </div>
+    © 2026 Aristeidis Polychronakis
+    <!-- EDIT: use the exact credit line from the page you downloaded the image from -->
+    <br><small>Background image: NASA, ESA, CSA, STScI</small>
   </footer>
+
+  <!-- ===== Gentle movement of the background images while scrolling ===== -->
+  <script>
+    (function () {
+      // Respect visitors who turned off animations in their system settings
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var bg = document.querySelector('.bg-image');
+      var hero = document.querySelector('.hero');
+      var ticking = false;
+
+      function update() {
+        var y = window.scrollY;
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        // Faint page background: drifts up slowly, 35% of the screen height over the whole page
+        bg.style.transform = 'translate3d(0,' + (-y / maxScroll * 0.35 * window.innerHeight) + 'px,0)';
+        // Header image: moves slower than the page, giving a sense of depth
+        hero.style.backgroundPosition = 'center, center calc(50% + ' + (y * 0.4) + 'px)';
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 
 </body>
 </html>
